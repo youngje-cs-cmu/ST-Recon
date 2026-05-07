@@ -83,14 +83,12 @@ def main():
                         required=True,
                         help="Names matching --pred_dirs order")
     parser.add_argument("--output_dir",      type=str, default="./eval/results")
-    parser.add_argument("--fscore_threshold",type=float, default=1.0,
+    parser.add_argument("--fscore_threshold",type=float, default=0.5,
                         help="F-Score distance threshold in voxel units")
     parser.add_argument("--h5_path",         type=str, default=None,
                         help="test.h5 to load GT voxels if gt_voxels.npy "
                              "is missing from gt_dir")
-    parser.add_argument("--max_cells", type=int, default=1000,
-                    help="Only evaluate first N cells (for quick testing)")
-
+   
     args = parser.parse_args()
 
     assert len(args.pred_dirs) == len(args.model_names), \
